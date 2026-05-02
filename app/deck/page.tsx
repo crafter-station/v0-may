@@ -1,6 +1,12 @@
 "use client";
 
+import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+
+const SUBMISSIONS_URL = "https://community.vercel.com/hackathons/zero-to-agent";
+const CREDITS_URL = "https://zerotoagent.dev/event/YyN_bPJtGKo9nmi8";
+const CREDITS_FALLBACK_URL = "https://v0.app/ref/SYU0JU";
+const COMMUNITY_URL = "https://crafters.chat/";
 
 type Slide = {
   id: string;
@@ -216,23 +222,21 @@ const SLIDES: Slide[] = [
     render: () => (
       <Layout
         eyebrow="Tu kit de hoy"
-        title="Lo que necesitas para arrancar."
+        title="Escanea para reclamar tus USD$30 en v0."
+        sub="Loguéate con tu cuenta de Vercel y se aplican automáticamente. Vigente durante toda la build week."
       >
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <BigCard
-            n="01"
-            title="USD$30 en créditos v0"
-            body="Cada asistente recibe un link único. Loguéate con tu cuenta de Vercel y se aplican automáticamente. Compartimos el link al inicio del evento."
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+          <QRBlock
+            label="Créditos · USD$30 en v0"
+            title="Reclama tu link"
+            url={CREDITS_URL}
+            display="zerotoagent.dev/event/YyN_bPJtGKo9nmi8"
           />
-          <BigCard
-            n="02"
-            title="Cuentas gratis"
-            body="Vercel + v0. Si aún no las tienes, créalas ahora — no quemes los primeros 20 minutos en setup."
-          />
-          <BigCard
-            n="03"
-            title="Showcase global"
-            body="community.vercel.com — ahí subes tu submission. Una por persona, deploy en Vercel obligatorio."
+          <QRBlock
+            label="Backup · Si el link de arriba falla"
+            title="Referral de v0"
+            url={CREDITS_FALLBACK_URL}
+            display="v0.app/ref/SYU0JU"
           />
         </div>
       </Layout>
@@ -825,26 +829,34 @@ const SLIDES: Slide[] = [
     render: () => (
       <Layout
         eyebrow="Cómo enviar tu proyecto"
-        title="El último paso, en 3 pasos."
+        title="Escanea, sube, postea."
       >
-        <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {[
-            ["01", "Deploy a Vercel", "Asegúrate que la URL pública carga, sin errores."],
-            ["02", "Postea con #ZeroToAgent", "LinkedIn o X. Etiqueta a @vercel y @v0byVercel."],
-            ["03", "Sube al showcase", "community.vercel.com → Zero to Agent hub. Una submission por persona."],
-          ].map(([n, t, b]) => (
-            <li
-              key={n}
-              className="rounded-2xl border border-white/10 bg-white/[0.02] p-7"
-            >
-              <div className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/45">
-                Paso {n}
-              </div>
-              <h3 className="mt-6 text-[22px] font-semibold tracking-tight">{t}</h3>
-              <p className="mt-3 text-[15px] leading-6 text-white/65">{b}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-[minmax(0,360px)_1fr]">
+          <QRBlock
+            label="Submissions · Vercel Community"
+            title="Sube tu envío"
+            url={SUBMISSIONS_URL}
+            display="community.vercel.com/hackathons/zero-to-agent"
+          />
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:grid-cols-1">
+            {[
+              ["01", "Deploy a Vercel", "Asegúrate que la URL pública carga, sin errores."],
+              ["02", "Postea con #ZeroToAgent", "LinkedIn o X. Etiqueta a @vercel y @v0byVercel."],
+              ["03", "Sube al showcase", "Una submission por persona. Deploy en Vercel obligatorio."],
+            ].map(([n, t, b]) => (
+              <li
+                key={n}
+                className="rounded-2xl border border-white/10 bg-white/[0.02] p-6"
+              >
+                <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">
+                  Paso {n}
+                </div>
+                <h3 className="mt-3 text-[18px] font-semibold tracking-tight">{t}</h3>
+                <p className="mt-2 text-[14px] leading-6 text-white/65">{b}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
         <div className="mt-8 rounded-xl border border-amber-300/25 bg-amber-300/[0.05] p-5 text-[15px] leading-6 text-amber-100/85">
           <strong className="text-amber-100">Importante:</strong> aunque tu evento termine
           al mediodía, las submissions siguen abiertas hasta el 3 de mayo. Si necesitas
@@ -875,6 +887,38 @@ const SLIDES: Slide[] = [
               <div className="mt-2 text-[14px] leading-6 text-white/60">{a}</div>
             </div>
           ))}
+        </div>
+      </Layout>
+    ),
+  },
+  {
+    id: "comunidad",
+    section: "Cierre",
+    render: () => (
+      <Layout
+        eyebrow="No te quedes solo"
+        title="Únete a la comunidad de Crafters."
+        sub="Comunidad de WhatsApp para builders de la región. Pregunta dudas en caliente, comparte tu demo y entérate del próximo evento antes que nadie."
+      >
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-[minmax(0,360px)_1fr]">
+          <QRBlock
+            label="Comunidad · WhatsApp"
+            title="crafters.chat"
+            url={COMMUNITY_URL}
+            display="crafters.chat"
+          />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <BigCard
+              n="01"
+              title="Sigue construyendo"
+              body="La build week corre hasta el 3 de mayo. Si te trabas, alguien en la comunidad ya pasó por eso."
+            />
+            <BigCard
+              n="02"
+              title="Próximos eventos"
+              body="Anunciamos los siguientes encuentros y meetups primero por WhatsApp. No te enteres tarde."
+            />
+          </div>
         </div>
       </Layout>
     ),
@@ -1230,5 +1274,50 @@ function SyncCell({ t, b }: { t: string; b: string }) {
       <div className="mt-3 text-[16px] font-medium tracking-tight">{t}</div>
       <div className="mt-1 text-[13px] leading-5 text-white/55">{b}</div>
     </div>
+  );
+}
+
+function QRBlock({
+  label,
+  title,
+  url,
+  display,
+  size = 220,
+}: {
+  label: string;
+  title: string;
+  url: string;
+  display: string;
+  size?: number;
+}) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="group flex flex-col items-center gap-5 rounded-2xl border border-white/15 bg-white/[0.04] p-7 transition hover:border-white/35 hover:bg-white/[0.06]"
+    >
+      <div className="rounded-xl bg-white p-4">
+        <QRCodeSVG
+          value={url}
+          size={size}
+          level="M"
+          marginSize={0}
+          bgColor="#ffffff"
+          fgColor="#000000"
+        />
+      </div>
+      <div className="text-center">
+        <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/55">
+          {label}
+        </div>
+        <div className="mt-2 text-[19px] font-semibold tracking-tight">
+          {title}
+        </div>
+        <div className="mt-2 break-all font-mono text-[12px] text-white/55 group-hover:text-white/75">
+          {display}
+        </div>
+      </div>
+    </a>
   );
 }
