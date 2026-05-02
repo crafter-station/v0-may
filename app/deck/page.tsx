@@ -1015,12 +1015,12 @@ export default function Deck() {
         <button
           onClick={prev}
           aria-label="Anterior"
-          className="absolute inset-y-0 left-0 z-10 w-1/4 cursor-w-resize"
+          className="absolute inset-y-0 left-0 z-10 w-1/4 cursor-w-resize outline-none"
         />
         <button
           onClick={next}
           aria-label="Siguiente"
-          className="absolute inset-y-0 right-0 z-10 w-1/4 cursor-e-resize"
+          className="absolute inset-y-0 right-0 z-10 w-1/4 cursor-e-resize outline-none"
         />
 
         <div className="absolute inset-x-0 top-0 h-[400px] glow pointer-events-none" />
@@ -1034,27 +1034,27 @@ export default function Deck() {
       </main>
 
       {/* bottom chrome */}
-      <div className="flex items-center justify-between border-t border-white/[0.06] px-8 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between border-t border-white/[0.06] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 sm:px-8">
+        <div className="hidden items-center gap-3 sm:flex">
           <Kbd>←</Kbd>
           <Kbd>→</Kbd>
           <span>navegar</span>
-          <span className="ml-3 hidden sm:inline">
+          <span className="ml-3">
             <Kbd>Home</Kbd> / <Kbd>End</Kbd> · saltar
           </span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
           <button
             onClick={prev}
             disabled={i === 0}
-            className="rounded-full border border-white/15 px-3 py-1 transition hover:border-white/40 hover:text-white disabled:opacity-30 disabled:hover:border-white/15 disabled:hover:text-white/40"
+            className="rounded-full border border-white/15 px-4 py-2 text-[11px] transition hover:border-white/40 hover:text-white disabled:opacity-30 disabled:hover:border-white/15 disabled:hover:text-white/40 sm:px-3 sm:py-1"
           >
             ← Atrás
           </button>
           <button
             onClick={next}
             disabled={i === total - 1}
-            className="rounded-full bg-white px-3 py-1 text-black transition hover:bg-white/90 disabled:opacity-30"
+            className="rounded-full bg-white px-4 py-2 text-[11px] text-black transition hover:bg-white/90 disabled:opacity-30 sm:px-3 sm:py-1"
           >
             Siguiente →
           </button>
