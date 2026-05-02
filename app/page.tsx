@@ -1,8 +1,15 @@
+import { QRCodeSVG } from "qrcode.react";
+
 const EVENT_DATE = "Sábado 2 de mayo, 2026";
 const EVENT_TIME = "9:00 AM – 1:00 PM (UTC-5)";
 const VENUE_BOG = "Chapinero, Bogotá · COL";
 const VENUE_LIM = "Miraflores, Lima · PER";
 const VENUE_DETAIL = "Dirección exacta de cada sala enviada al confirmar registro";
+
+const SUBMISSIONS_URL = "https://community.vercel.com/hackathons/zero-to-agent";
+const CREDITS_URL = "https://zerotoagent.dev/event/YyN_bPJtGKo9nmi8";
+const CREDITS_FALLBACK_URL = "https://v0.app/ref/SYU0JU";
+const COMMUNITY_URL = "https://crafters.chat/";
 
 const stats = [
   { value: "2", label: "Ciudades · 1 evento" },
@@ -112,6 +119,7 @@ export default function Home() {
             <a href="#agenda" className="hover:text-white">Agenda</a>
             <a href="#premios" className="hover:text-white">Premios</a>
             <a href="#como-funciona" className="hover:text-white">Cómo funciona</a>
+            <a href="#links" className="hover:text-white">Links</a>
             <a href="#faq" className="hover:text-white">FAQ</a>
             <a href="/deck" className="hover:text-white">Deck →</a>
           </nav>
@@ -425,6 +433,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Links del día (QR) */}
+      <section id="links" className="border-t border-white/[0.06]">
+        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+          <SectionHeader
+            eyebrow="Links del día · Escanea desde tu celular"
+            title="Reclama créditos. Sube tu envío. Únete a la comunidad."
+            sub="Todo lo que vas a abrir hoy. Tenlo a mano desde el inicio del evento — incluido un referral de respaldo por si el link de créditos falla."
+          />
+
+          <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <HomeQRCard
+              label="Créditos · USD$30 en v0"
+              title="Reclama tu link"
+              body="Loguéate con tu cuenta de Vercel y se aplican automáticamente. Vigente toda la build week."
+              url={CREDITS_URL}
+              display="zerotoagent.dev/event/YyN_bPJtGKo9nmi8"
+            />
+            <HomeQRCard
+              label="Backup · Si el link de créditos falla"
+              title="Referral de v0"
+              body="Si tienes problemas técnicos al reclamar los USD$30, usa este referral de respaldo. Avisa al host para que lo registremos."
+              url={CREDITS_FALLBACK_URL}
+              display="v0.app/ref/SYU0JU"
+            />
+            <HomeQRCard
+              label="Submissions · Vercel Community"
+              title="Sube tu envío"
+              body="Hub global del hackathon. Una submission por persona, deploy en Vercel obligatorio. Cierra el 3 de mayo."
+              url={SUBMISSIONS_URL}
+              display="community.vercel.com/hackathons/zero-to-agent"
+            />
+            <HomeQRCard
+              label="Comunidad · WhatsApp"
+              title="Únete a Crafters"
+              body="Comunidad de builders de la región. Pregunta, comparte tu demo y mantente al tanto del próximo evento."
+              url={COMMUNITY_URL}
+              display="crafters.chat"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section id="faq" className="border-t border-white/[0.06]">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
@@ -537,6 +587,52 @@ function Field({
         <div className="mt-1 text-[13px] text-white/45">{subvalue}</div>
       )}
     </div>
+  );
+}
+
+function HomeQRCard({
+  label,
+  title,
+  body,
+  url,
+  display,
+}: {
+  label: string;
+  title: string;
+  body: string;
+  url: string;
+  display: string;
+}) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="group flex flex-col gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition hover:border-white/30 hover:bg-white/[0.04] sm:flex-row sm:items-center sm:gap-7"
+    >
+      <div className="shrink-0 self-center rounded-xl bg-white p-3 sm:self-start">
+        <QRCodeSVG
+          value={url}
+          size={160}
+          level="M"
+          marginSize={0}
+          bgColor="#ffffff"
+          fgColor="#000000"
+        />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/55">
+          {label}
+        </div>
+        <div className="mt-3 text-[22px] font-semibold tracking-tight">
+          {title}
+        </div>
+        <p className="mt-3 text-[14px] leading-6 text-white/60">{body}</p>
+        <div className="mt-4 break-all font-mono text-[12px] text-white/55 group-hover:text-white/80">
+          {display}
+        </div>
+      </div>
+    </a>
   );
 }
 
