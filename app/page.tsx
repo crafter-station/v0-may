@@ -1,5 +1,5 @@
 const EVENT_DATE = "Sábado 2 de mayo, 2026";
-const EVENT_TIME = "2:00 PM – 8:00 PM (UTC-5)";
+const EVENT_TIME = "9:00 AM – 1:00 PM (UTC-5)";
 const VENUE_BOG = "Chapinero, Bogotá · COL";
 const VENUE_LIM = "Miraflores, Lima · PER";
 const VENUE_DETAIL = "Dirección exacta de cada sala enviada al confirmar registro";
@@ -12,11 +12,11 @@ const stats = [
 ];
 
 const agenda = [
-  { time: "2:00 PM", title: "Bienvenida & networking", body: "Bogotá: café y pandebono. Lima: café y bizcochos. Conoce a tu equipo." },
-  { time: "2:15 PM", title: "Kickoff: el Agent Stack", body: "v0, AI SDK y Vercel. De la idea al deploy en una tarde." },
-  { time: "2:30 PM", title: "Build session", body: "Construyes y despliegas tu agente. Mentores en sala. Discord compartido entre Bogotá y Lima." },
-  { time: "6:00 PM", title: "Demo time", body: "Cinco minutos por equipo. Demos en vivo en cada sala. URL pública obligatoria." },
-  { time: "7:00 PM", title: "Premiación local + cross-stream", body: "Cada ciudad premia local. Saludo en vivo entre Bogotá y Lima. Después, after en la zona." },
+  { time: "9:00 AM", title: "Bienvenida & networking", body: "Bogotá: café y pandebono. Lima: café y bizcochos. Conoce a tu equipo." },
+  { time: "9:15 AM", title: "Kickoff: el Agent Stack", body: "v0, AI SDK y Vercel. De la idea al deploy en una mañana." },
+  { time: "9:30 AM", title: "Build session", body: "Construyes y despliegas tu agente. Mentores en sala. Discord compartido entre Bogotá y Lima." },
+  { time: "12:30 PM", title: "Demo time", body: "Cinco minutos por equipo. Demos en vivo en cada sala. URL pública obligatoria." },
+  { time: "1:00 PM", title: "Premiación + cross-stream", body: "Cada ciudad premia local. Saludo en vivo entre Bogotá y Lima. Cierre y almuerzo." },
 ];
 
 const tracks = [
@@ -141,7 +141,7 @@ export default function Home() {
           </h1>
 
           <p className="mt-7 max-w-xl text-[17px] leading-7 text-white/65">
-            Un sábado. Dos ciudades. Una build week.
+            Una mañana. Dos ciudades. Una build week.
             Bogotá y Lima sincronizan salas, kickoff y demo time —
             mismo huso horario, mismo Discord, una sola energía.
             Llega con una idea, sal con un agente desplegado.
