@@ -28,7 +28,7 @@ const SLIDES: Slide[] = [
         <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[13px] uppercase tracking-[0.18em] text-white/55">
           <span>Sábado 2 de mayo, 2026</span>
           <Dot />
-          <span>2:00 PM – 8:00 PM (UTC-5)</span>
+          <span>9:00 AM – 1:00 PM (UTC-5)</span>
           <Dot />
           <span>Chapinero + Miraflores</span>
         </div>
@@ -42,7 +42,7 @@ const SLIDES: Slide[] = [
       <Layout
         eyebrow="Dos ciudades, una build week"
         title="Bogotá y Lima, conectadas en vivo."
-        sub="Misma zona horaria (UTC-5 · sin conversión), misma agenda, mismo Discord. Cuando en Bogotá son las 2:00 PM, en Lima también — ambas salas arrancan al mismo minuto."
+        sub="Misma zona horaria (UTC-5 · sin conversión), misma agenda, mismo Discord. Cuando en Bogotá son las 9:00 AM, en Lima también — ambas salas arrancan al mismo minuto."
       >
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {[
@@ -97,11 +97,11 @@ const SLIDES: Slide[] = [
       >
         <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06]">
           {[
-            ["2:00 PM", "Bienvenida & networking", "Bogotá: pandebono. Lima: bizcochos. Conoce a tu equipo."],
-            ["2:15 PM", "Kickoff conjunto", "Welcome video + saludo cross-stream Bogotá ↔ Lima."],
-            ["2:30 PM", "Build session", "Construyes y despliegas. Mentores en sala. Discord compartido."],
-            ["6:00 PM", "Demo time", "5 minutos por equipo. Demos en cada sala."],
-            ["7:00 PM", "Premiación + cross-stream", "Cada ciudad premia local. Saludo final entre ambas salas."],
+            ["9:00 AM", "Bienvenida & networking", "Bogotá: pandebono. Lima: bizcochos. Conoce a tu equipo."],
+            ["9:15 AM", "Kickoff conjunto", "Welcome video + saludo cross-stream Bogotá ↔ Lima."],
+            ["9:30 AM", "Build session", "Construyes y despliegas. Mentores en sala. Discord compartido."],
+            ["12:30 PM", "Demo time", "5 minutos por equipo. Demos en cada sala."],
+            ["1:00 PM", "Premiación + cross-stream", "Cada ciudad premia local. Saludo final entre ambas salas."],
           ].map(([time, title, body]) => (
             <li
               key={time}
@@ -205,7 +205,7 @@ const SLIDES: Slide[] = [
         <p className="mt-10 max-w-2xl text-xl leading-8 text-white/65">
           Las submissions cierran el <strong className="text-white">3 de mayo</strong>.
           Lo que no quede deployado y subido al showcase para mañana — no compite.
-          Por eso esta tarde es para construir, no para investigar.
+          Por eso esta mañana es para construir, no para investigar.
         </p>
       </Center>
     ),
@@ -287,7 +287,7 @@ const SLIDES: Slide[] = [
               t: "v0 + MCPs",
               b: "App generada con v0 conectada a por lo menos un servidor MCP — Vercel, propio o tercero.",
               tag: "El más rápido",
-              best: "Llegar a demo presentable en una tarde.",
+              best: "Llegar a demo presentable en una mañana.",
             },
             {
               n: "Track 3",
@@ -581,7 +581,7 @@ const SLIDES: Slide[] = [
       <Layout
         eyebrow="Hackathon Pro Tips"
         title="Lo que hace la diferencia entre demo y producto."
-        sub="Seis cosas que los mentores te van a recordar toda la tarde — adelántate."
+        sub="Seis cosas que los mentores te van a recordar toda la mañana — adelántate."
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[
@@ -793,7 +793,7 @@ const SLIDES: Slide[] = [
       >
         <div className="space-y-4">
           {[
-            ["Sábado 2 de mayo", "HOY · Bogotá", "Construye tu agente esta tarde y empieza a deployar.", true],
+            ["Sábado 2 de mayo", "HOY · Bogotá + Lima", "Construye tu agente esta mañana y empieza a deployar.", true],
             ["Domingo 3 de mayo", "Cierre de submissions", "Sube tu envío al showcase antes del cierre de día.", false],
             ["3 – 4 de mayo", "Voto de la comunidad", "24 horas. Un voto por cuenta de Vercel.", false],
             ["Después del 5 de mayo", "Anuncio de ganadores", "En Vercel Community y redes sociales.", false],
@@ -847,7 +847,7 @@ const SLIDES: Slide[] = [
         </ol>
         <div className="mt-8 rounded-xl border border-amber-300/25 bg-amber-300/[0.05] p-5 text-[15px] leading-6 text-amber-100/85">
           <strong className="text-amber-100">Importante:</strong> aunque tu evento termine
-          esta noche, las submissions siguen abiertas hasta el 3 de mayo. Si necesitas
+          al mediodía, las submissions siguen abiertas hasta el 3 de mayo. Si necesitas
           una hora más para terminar, no pasa nada — pero no la dejes para el último minuto.
         </div>
       </Layout>
@@ -890,9 +890,9 @@ const SLIDES: Slide[] = [
         </h1>
         <p className="mt-10 max-w-2xl text-xl leading-8 text-white/65">
           La sala es tuya por las próximas 4 horas. Mentores listos.
-          Café y pandebono fríos esperando. La pregunta es solo:
+          Café y pandebono recién hechos. La pregunta es solo:
           <br />
-          <span className="text-white">¿qué agente quieres tener desplegado a las 6 PM?</span>
+          <span className="text-white">¿qué agente quieres tener desplegado a la 1 PM?</span>
         </p>
         <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">
           <span>#ZeroToAgent</span>
