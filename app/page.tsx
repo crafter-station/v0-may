@@ -65,7 +65,7 @@ const steps = [
 const faq = [
   {
     q: "¿Necesito saber programar?",
-    a: "Si has hecho un prompt en v0 y entiendes JavaScript básico, te sobra. Hay mentores resolviendo dudas en sala toda la tarde.",
+    a: "Si has hecho un prompt en v0 y entiendes JavaScript básico, te sobra. Hay mentores resolviendo dudas en sala toda la mañana.",
   },
   {
     q: "¿Tengo que ir solo o en equipo?",
@@ -277,7 +277,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
           <SectionHeader
             eyebrow="Agenda · Sábado 2 de mayo"
-            title="Una tarde. Cinco bloques. Cero relleno."
+            title="Una mañana. Cinco bloques. Cero relleno."
           />
 
           <div className="mt-14 overflow-hidden rounded-xl border border-white/10">
